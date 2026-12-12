@@ -1,0 +1,12 @@
+// TH10 sprite vertices as the game writes them (2026-12-12): screen position in pixels (x y z, rhw 1),
+// colour as D3DCOLOR bytes (b g r a), texture coordinates. view = {2/width, -2/height,
+// 2*(0.5-left)/width-1, 1-2*(0.5-top)/height} of the viewport: what VitaDrawInput.hpp convertSprites
+// computes on the CPU for the same vertex.
+uniform float4 view;
+void main(float4 position : POSITION, float4 diffuse : COLOR0, float2 uv : TEXCOORD0,
+          out float4 oPosition : POSITION, out float2 oUV : TEXCOORD0, out float4 oDiffuse : TEXCOORD1)
+{
+    oPosition = float4(position.xy * view.xy + view.zw, position.z, 1.0);
+    oDiffuse = diffuse.zyxw;
+    oUV = uv;
+}

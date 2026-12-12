@@ -1,0 +1,5 @@
+// TH10: interpolated diffuse, no discard (see th10_texture_blend_f.cg).
+void main(float4 diffuse : TEXCOORD1, out float4 output : COLOR0)
+{
+    output = saturate(diffuse);
+}

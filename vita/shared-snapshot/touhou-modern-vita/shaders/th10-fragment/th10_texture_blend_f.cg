@@ -1,0 +1,8 @@
+// TH10: texture * interpolated diffuse, no discard. For blended draws that write no depth, where
+// a fragment the alpha test would drop (alpha below 1/255) adds nothing visible: a plain
+// translucent fragment is far cheaper on the tile renderer than one that may discard.
+void main(float2 uv : TEXCOORD0, float4 diffuse : TEXCOORD1,
+          uniform sampler2D tex0, out float4 output : COLOR0)
+{
+    output = saturate(tex2D(tex0, uv) * diffuse);
+}
